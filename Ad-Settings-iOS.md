@@ -66,7 +66,7 @@ WebView内に広告を表示可能にするため、App Transport Security を�
 <script type="text/javascript" src="http://(広告).js"></script>
 ```
 
-### ログ出力
+### <a href="logging">ログ出力
 
 RTBに使用するパラメータが設定されていなくても広告自体は表示されます。
 
