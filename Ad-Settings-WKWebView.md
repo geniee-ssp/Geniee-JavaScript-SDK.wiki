@@ -12,8 +12,7 @@
 
 #### アプリ情報の取得
 
-[サンプル](#sample)のAppData.h/AppData.mファイルを参考に、
-下記のようにRTBに使用するパラメータを取得する実装を用意します。
+[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)のAppData.h/AppData.mファイルを参考に、下記のようにRTBに使用するパラメータを取得する実装を用意します。
 
 ```
 @import AdSupport;
@@ -45,7 +44,7 @@
 
 #### ViewControllerの編集
 
-[サンプル](#sample)のViewController.mファイルを参考に、ViewController.mファイルに以下を追記する対応をしてください。
+[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)のViewController.mファイルを参考に、ViewController.mファイルに以下を追記する対応をしてください。
 
 ```
 // 例
