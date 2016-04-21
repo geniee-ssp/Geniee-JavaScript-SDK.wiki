@@ -1,5 +1,9 @@
 # UIWebViewでの実装
 
+## 共通の設定
+
+先に[[Ad-Settings-iOS|iOS 導入ガイド]]を参照してください。
+
 ## <a name="sample">サンプル
 
 サンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Sample/SDKlessUIWebView.zip)からダウンロードできます。
