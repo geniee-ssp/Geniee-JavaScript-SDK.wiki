@@ -8,7 +8,7 @@
 
 [こちら](https://github.com/geniee-ssp/Geniee-Javascript-SDK/tree/master/files)で提供されている以下のファイルを対象プロジェクトに取り込みます。
 
- - gnjssdk.js
+ - gnjs.js
 
 ## HTMLファイルの編集
 
