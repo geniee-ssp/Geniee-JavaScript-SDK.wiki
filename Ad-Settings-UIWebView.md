@@ -6,7 +6,7 @@
 
 ## <a name="sample">サンプル
 
-サンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Sample/SDKlessUIWebView.zip)からダウンロードできます。
+サンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView)からダウンロードできます。
 
 ## HTMLファイルの編集
 
