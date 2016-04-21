@@ -6,7 +6,7 @@
 
 ## <a name="sample">サンプル
 
-サンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Sample/SDKlessWKWebView.zip)からダウンロードできます。
+サンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)からダウンロードできます。
 
 ### Objective-Cコードの編集
 
