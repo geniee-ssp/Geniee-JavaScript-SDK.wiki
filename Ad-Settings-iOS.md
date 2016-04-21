@@ -104,5 +104,5 @@ WebVeiw内のコンソールの出力は、SafariからWebインスペクター�
 
 ネイティブのコードも修正する必要があります。以下を参照してください。
 
- - [[UIWebViewでの実装|Ad-Setting-UIWebView]]
- - [[WKWebViewでの実装|Ad-Setting-WKWebView]]
+ - [[UIWebViewでの実装|Ad-Settings-UIWebView]]
+ - [[WKWebViewでの実装|Ad-Settings-WKWebView]]
