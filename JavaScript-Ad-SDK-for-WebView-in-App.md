@@ -64,3 +64,44 @@ RTBに使用するパラメータはアプリのネイティブ処理で取得�
 * iOS WkWebViewを使用する場合
 * Androidの場合
 
+
+### <a name="logging">ログ出力
+
+RTBに使用するパラメータが設定されていなくても広告自体は表示されます。
+
+しかし、RTBは行われません。
+
+パラメータが正しくされているか確認する方法としてログ出力の方法が用意されています。
+
+下記のタグをパラメータ設定処理の後に設置してください。
+
+```
+<script type='text/javascript' src='http://js.gsspcln.jp/l/jssdk_debug.js'></script>
+```
+
+#### コンソールの出力
+
+・パラメータの設定に成功している場合
+
+```
+idfa=xxx　 (xxxにはアプリから取得した値が表示される)
+lat=xxx
+bundle=xxx
+```
+
+・パラメータの設定に失敗している場合
+
+```
+idfa=undifined
+lat=undifined
+bundle=undifined
+```
+
+WebVeiw内のコンソールの出力は、SafariからWebインスペクターを起動して確認できます。
+
+## ネイティブのコードの修正
+
+ネイティブのコードも修正する必要があります。以下を参照してください。
+
+ - [[UIWebViewでの実装|Ad-Settings-UIWebView]]
+ - [[WKWebViewでの実装|Ad-Settings-WKWebView]]
