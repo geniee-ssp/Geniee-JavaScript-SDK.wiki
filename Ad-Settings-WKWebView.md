@@ -8,14 +8,6 @@
 
 サンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Sample/SDKlessWKWebView.zip)からダウンロードできます。
 
-## HTMLファイルの編集
-
-広告を表示するページのHTMLの`<head>`タグ内に以下を記載します。
-
-```
-<script type='text/javascript' src='gnjssdk.js'></script>
-```
-
 ### Objective-Cコードの編集
 
 #### アプリ情報の取得
