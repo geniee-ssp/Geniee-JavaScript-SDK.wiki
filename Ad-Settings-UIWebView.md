@@ -10,7 +10,7 @@
 
 ## HTMLファイルの編集
 
-広告を表示するページのHTMLの`<head>`タグ内に以下を記載します。
+広告を表示するページのHTMLの`<head>`タグ内に以下を記載します。[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView/SDKlessUIWebView)のtest.htmlを参照してください。
 
 ```
 <script>
@@ -50,7 +50,7 @@
 
 #### アプリ情報の取得
 
-[サンプル](#sample)のAppData.h/AppData.mファイルを参考に、
+[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView/SDKlessUIWebView)のAppData.h/AppData.mファイルを参考に、
 下記のようにRTBに使用するパラメータを取得する実装を用意します。
 
 ```
@@ -83,7 +83,7 @@
 
 #### ViewControllerの編集
 
-[サンプル](#sample)のViewController.mファイルを参考に、ViewController.mファイルに以下を追記する対応をしてください。
+[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView/SDKlessUIWebView)のViewController.mファイルを参考に、ViewController.mファイルに以下を追記する対応をしてください。
 
 ```
 // 例
