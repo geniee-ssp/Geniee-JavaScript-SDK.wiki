@@ -2,7 +2,7 @@
 
 ## 共通の設定
 
-先に[[Ad-Settings-iOS|iOS 導入ガイド]]を参照してください。
+先に[[iOS 導入ガイド|Ad-Settings-iOS]]を参照してください。
 
 ## <a name="sample">サンプル
 
