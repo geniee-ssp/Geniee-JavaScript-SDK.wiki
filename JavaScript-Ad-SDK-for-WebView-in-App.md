@@ -98,10 +98,3 @@ bundle=undifined
 ```
 
 WebVeiw内のコンソールの出力は、SafariからWebインスペクターを起動して確認できます。
-
-## ネイティブのコードの修正
-
-ネイティブのコードも修正する必要があります。以下を参照してください。
-
- - [[UIWebViewでの実装|Ad-Settings-UIWebView]]
- - [[WKWebViewでの実装|Ad-Settings-WKWebView]]
