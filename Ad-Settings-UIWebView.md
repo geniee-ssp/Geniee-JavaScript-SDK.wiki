@@ -8,18 +8,42 @@
 
 サンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Sample/SDKlessUIWebView.zip)からダウンロードできます。
 
-## ソースの取り込み
-
-[こちら](https://github.com/geniee-ssp/Geniee-Javascript-SDK/tree/master/files)で提供されている以下のファイルを対象プロジェクトに取り込みます。
-
- - gnjs.js
-
 ## HTMLファイルの編集
 
 広告を表示するページのHTMLの`<head>`タグ内に以下を記載します。
 
 ```
-<script type='text/javascript' src='gnjssdk.js'></script>
+<script>
+     // 広告タグで利用するグローバル変数
+     var geparams = window.geparams || {};
+
+     // グローバル変数geparamsにIDFA等をセットする関数。ネイティブから呼び出されます。
+     function gnjs_setParameters(lat, idfa, bundle) {
+         geparams.lat = lat;
+         geparams.idfa = idfa;
+         geparams.bundle = bundle;
+     }
+
+     // ネイティブを呼び出すようのURLを作成。外部ブラウザ起動用キーワードが設定されていればそれも渡す。
+     var url ="gnjsscheme:call_native";
+     if (typeof clickkeywords !== 'undefined') {
+         url += "?" + clickkeywords;
+     }
+
+     // 以下の処理でネイティブの処理を呼び出します。
+     //　処理の流れ
+     //  1. iframeを作成
+     //  2. iframeのに呼び出すネイティブ実装のURLを設定
+     //  3. ネイティブ実装でアプリの各種データを取得
+     //  4. setParametersがネイティブ実装から呼び出される。
+     (function() {
+         var iframe = document.createElement("iframe");
+         iframe.src = url; //呼び出すネイティブ処理のurl
+         iframe.setAttribute("style", "display:none; width:0; height:0;");
+         var cs = document.currentScript;
+         cs.parentNode.insertBefore(iframe, cs);
+     }());
+</script>
 ```
 
 ### Objective-Cコードの編集
