@@ -60,8 +60,8 @@ RTBに使用するパラメータはアプリのネイティブ処理で取得�
 
 各プラットフォーム毎に下記のページで詳細を紹介します。
 
-* iOS UIWebViewを使用する場合
-* iOS WkWebViewを使用する場合
+* [[iOS UIWebViewを使用する場合|Ad Settings for iOS UIWebView]]
+* [[iOS WkWebViewを使用する場合|Ad Settings for iOS WKWebView]]
 * Androidの場合
 
 
