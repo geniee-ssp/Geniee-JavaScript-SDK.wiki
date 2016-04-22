@@ -2,7 +2,7 @@
 
 ## 共通の設定
 
-先に[[iOS 導入ガイド|Ad-Settings-for-iOS-WebView]]を参照してください。
+先に[[導入ガイド|JavaScript-Ad-SDK-for-WebView-in-App]]を参照してください。
 
 ## <a name="sample">サンプル
 
