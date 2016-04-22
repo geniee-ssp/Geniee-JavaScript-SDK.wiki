@@ -4,5 +4,5 @@ Welcome to the Geniee-Javascript-SDK wiki!
 
 ### 導入ガイド
 
- - [[iOS 導入ガイド|Ad-Settings-for-iOS-WebView]]
+ - [[iOS 導入ガイド|JavaScript Ad SDK for WebView in App]]
  - [[Android 導入ガイド|Ad-Settings-for-Android-WebView]]
