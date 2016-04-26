@@ -5,12 +5,12 @@
 
 ## サンプル実装内の主要なファイルの説明
 
-* MainActivity.java
+* [MainActivity.java](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/blob/master/Android-Sample/app/src/main/java/jp/co/geniee/sample/ad/js/MainActivity.java)
     * WebViewを表示するクラスです。
     * このサンプルではローカルのsample.htmlを読み込んでいます。
-* AppData.java
+* [AppData.java](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/blob/master/Android-Sample/app/src/main/java/jp/co/geniee/sample/ad/js/AppData.java)
     * 広告IDやLAT、パッケージネームの取得を行っているクラスです。
-* sample.html
+* [sample.html](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/blob/master/Android-Sample/app/src/main/assets/sample.html)
     * WebViewで表示させるページです。
 
 ## 注意事項
@@ -23,7 +23,7 @@ build.gradleにcom.google.android.gms:play-servicesを追加してください�
 WebViewで表示させるページ内に広告タグを設置します。
 またその広告タグよりも前にRTBパラメータの設定を行います。
 
-サンプルの[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/Android-Sample)をsample.htmlを参考にしてください。
+サンプルの[sample.html](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/blob/master/Android-Sample/app/src/main/assets/sample.html)を参考にしてください。
 
 ```
     <script>
@@ -42,7 +42,7 @@ WebViewで表示させるページ内に広告タグを設置します。
 ## アプリ情報の取得
 
 RTBで使用するパラメータに設定する項目は広告ID、LAT、パッケージネームです。
-アプリ情報の取得方法は、[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)のAppData.javaを参考にしてください。
+アプリ情報の取得方法は、サンプルの[AppData.java](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/blob/master/Android-Sample/app/src/main/java/jp/co/geniee/sample/ad/js/AppData.java)を参考にしてください。
 
 
 ## WebViewの制御
@@ -52,7 +52,7 @@ WebViewに
 * 広告がタップされた際の処理
 を設定します。
 
-サンプルの[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/Android-Sample)をMainActivity.javaを参考にしてください。
+サンプルの[MainActivity.java](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/blob/master/Android-Sample/app/src/main/java/jp/co/geniee/sample/ad/js/MainActivity.java)を参考にしてください。
 
 ### JavaScriptとの連携
 
