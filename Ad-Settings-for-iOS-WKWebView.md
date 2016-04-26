@@ -1,68 +1,63 @@
-# WKWebViewでの実装
+# iOS WKWebViewで広告を表示する場合の実装
 
-## 共通の設定
+実装のサンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)にあります。
+以下ではサンプルを参考に実装の方法を説明します。
 
-先に[[導入ガイド|JavaScript-Ad-SDK-for-WebView-in-App]]を参照してください。
-
-## <a name="sample">サンプル
-
-サンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)からダウンロードできます。
-
-### Objective-Cコードの編集
-
-#### アプリ情報の取得
-
-[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)のAppData.h/AppData.mファイルを参考に、下記のようにRTBに使用するパラメータを取得する実装を用意します。
+## 注意事項
+正常にWebView内に広告を表示させるため、App Transport Securityの設定を変更する必要があります。
+配信される広告の中にはHTTPSによる通信に対応していないものもあるため、全てのHTTP通信を許可します。
+アプリの Info.plist に以下の記述を追記してください。
 
 ```
-@import AdSupport;
-
-// アプリの各種データを取得するクラスです。
-@implementation AppData
-
-// バンドルIDを取得
-+ (NSString *)bundleId {
-    return [[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleIdentifier"];
-}
-
-// LAT (Limit Ad Tracking)広告追跡可否 を取得
-+ (BOOL)canTracking {
-    if (NSClassFromString(@"ASIdentifierManager")) {
-        return [[ASIdentifierManager sharedManager] isAdvertisingTrackingEnabled];
-    }
-    return NO;
-}
-
-// IDFAを取得
-+ (NSString *)idfa {
-    if (NSClassFromString(@"ASIdentifierManager")) {
-        return [[[ASIdentifierManager sharedManager] advertisingIdentifier] UUIDString];
-    }
-    return @"";
-}
+<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+</dict>
 ```
 
-#### ViewControllerの編集
+## サンプル実装内の主要なファイルの説明
 
-[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)のViewController.mファイルを参考に、ViewController.mファイルに以下を追記する対応をしてください。
+* ViewController.m
+    * WebViewを表示するクラスです。
+    * このサンプルではローカルのtest.htmlを読み込んでいます。
+* AppData.m
+    * IDFAやLAT、バンドルIDの取得を行っているクラスです。
+* test.html
+    * WebViewで表示させるページです。
 
-```
-// 例
-@implementation ViewController {
-    NSArray *keywords; // 外部ブラウザ起動用キーワードを保持する
-}
 
-// 略
+## WebViewで表示させるページの編集
 
-- (void)viewDidLoad {
-    [super viewDidLoad];
-// 略
-  WKWebViewConfiguration *configuration = [self createConfiguration];
-    webView = [[WKWebView alloc] initWithFrame:self.view.bounds
-                                 configuration:configuration];
-```
+WebViewで表示させるページ内に広告タグを設置します。
+サンプルの[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)を参考にしてください。
 
-また、ViewController.mに、以下のメソッドの実装を追加してください。
+
+## アプリ情報の取得
+
+RTBで使用するパラメータに設定する項目はIDFA、LAT、バンドルIDです。
+アプリ情報の取得方法は、[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)のAppData.h/AppData.mファイルを参考にしてください。
+IDFAおよびLATを取得するにはAdSupportをインポートします。
+
+
+## WebViewの制御
+
+WebViewの処理内で
+* JavaScriptとの連携
+* 広告がタップされた際の処理
+を制御します。
+
+[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)のViewController.h/ViewController.mファイルを参考にしてください。
+
+
+### JavaScriptとの連携
+
+WKWebViewではネイティブ処理側で作成したJavaScriptをWebView内で実行可能です。
+この機能を利用して、JavaScriptとネイティブの処理間で値の受け渡しを行います。
+1. ネイティブ処理内でWebViewで実行するJavaScriptの雛形を用意
+2. 各種パラメータを取得してJavaScriptの雛形に埋め込む
+3. WebViewページ読み込み時にこのJavaScriptを差し込むように登録
+
 
 ```
 - (WKWebViewConfiguration *)createConfiguration {
@@ -107,7 +102,18 @@
 }
 ```
 
-WKWebView:decidePolicyForNavigationActionメソッドに、以下のように広告タップ時の処理を追記します。
+
+
+### 広告がタップされた際の処理
+配信される広告はiFarmeを利用するケースがあります。
+こうした広告をタップすると広告が表示されているiFrameの枠内でページが遷移されたり、期待する挙動になりません。
+広告がタップされたらブラウザアプリを起動させて遷移先のページを表示させるのが妥当です。
+こうした挙動を実現するには、下記のようにします。
+
+1. 管理ツール上でゾーンの設定を編集し、広告URLに含める任意のキーワードを登録
+2. decidePolicyForNavigationActionで登録キーワードを含むURLを捉えたら、広告のタップによるものと判断
+3. そのURLをブラウザアプリで開く
+
 
 ```
 - (void)webView:(WKWebView *)webView
@@ -130,10 +136,37 @@ WKWebView:decidePolicyForNavigationActionメソッドに、以下のように広
 }
 ```
 
-### ログ出力
+## 実装後の確認方法
+広告タグを設置して、WebView内に広告が表示されていても
+RTBのパラメータが正しく設定されていなければRTBは行われません。
 
-[ログ出力](Ad-Settings-iOS#logging)を参考に正しくIDFAなどが設定されているかどうかを確認してください。
+パラメータが正しくされているか確認する方法としてログ出力の方法が用意されています。
+下記のタグをパラメータ設定処理の後に設置してください。
+コンソールにログが出力されるようになります。
 
-# アプリの申請
+```
+<script type='text/javascript' src='http://js.gsspcln.jp/l/jssdk_debug.js'></script>
+```
 
-申請時のIDFA利用に関する項目の選択は、[[こちらのページ|iOS App Submission]]を参考にしてください。
+
+・パラメータの設定に成功している場合のログ
+
+```
+idfa=xxx　 (xxxにはアプリから取得した値が表示される)
+lat=xxx
+bundle=xxx
+```
+
+・パラメータの設定に失敗している場合のログ
+
+```
+idfa=undifined
+lat=undifined
+bundle=undifined
+```
+
+
+## アプリの審査申し込みの注意
+
+IDFAを広告配信に使用する場合、IDFAの使用を申告する必要があります。
+詳細は[[こちらのページ|iOS App Submission]]をご覧ください。

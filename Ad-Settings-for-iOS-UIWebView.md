@@ -1,16 +1,40 @@
-# UIWebViewでの実装
+# iOS UIWebViewで広告を表示する場合の実装
 
-## 共通の設定
+実装のサンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView)にあります。
+以下ではサンプルを参考に実装の方法を説明します。
 
-先に[[導入ガイド|JavaScript-Ad-SDK-for-WebView-in-App]]を参照してください。
+## 注意事項
+正常にWebView内に広告を表示させるため、App Transport Securityの設定を変更する必要があります。
+配信される広告の中にはHTTPSによる通信に対応していないものもあるため、全てのHTTP通信を許可します。
+アプリの Info.plist に以下の記述を追記してください。
 
-## <a name="sample">サンプル
+```
+<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+</dict>
+```
 
-サンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView)からダウンロードできます。
+## サンプル実装内の主要なファイルの説明
 
-## HTMLファイルの編集
+* ViewController.m
+    * WebViewを表示するクラスです。
+    * このサンプルではローカルのtest.htmlを読み込んでいます。
+* AppData.m
+    * IDFAやLAT、バンドルIDの取得を行っているクラスです。
+* test.html
+    * WebViewで表示させるページです。
 
-広告を表示するページのHTMLの`<head>`タグ内に以下を記載します。[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView/SDKlessUIWebView)のtest.htmlを参照してください。
+
+## WebViewで表示させるページの編集
+
+WebViewで表示させるページ内に広告タグを設置します。
+そして、その広告タグが呼び出される前にJavaScript上でアプリの各種情報をグローバル変数に設定します。
+
+[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView/SDKlessUIWebView)のtest.htmlでは
+まずiFrameを作成してネイティブの処理を呼び出し、アプリの情報を取得します。
+さらにその処理がJavaScriptを呼び出してアプリの情報を引き渡すことを可能にしています。
 
 ```
 <script>
@@ -46,50 +70,47 @@
 </script>
 ```
 
-### Objective-Cコードの編集
+## アプリ情報の取得
 
-#### アプリ情報の取得
+RTBで使用するパラメータに設定する項目はIDFA、LAT、バンドルIDです。
+アプリ情報の取得方法は、[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView/SDKlessUIWebView)のAppData.h/AppData.mを参考にしてください。
+IDFAおよびLATを取得するにはAdSupportをインポートする必要があります。
 
-[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView/SDKlessUIWebView)のAppData.h/AppData.mファイルを参考に、
-下記のようにRTBに使用するパラメータを取得する実装を用意します。
+またIDFAを使用する場合は、アプリ審査する際にIDFAの使用を申告する必要があります。
+詳細は[[こちらのページ|iOS App Submission]]をご覧ください。
+
+
+## WebViewの制御
+
+WebViewの処理内で
+* JavaScriptとの連携
+* 広告がタップされた際の処理
+を制御します。
+
+[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView/SDKlessUIWebView)のViewController.h/ViewController.mファイルを参考にしてください。
+
+### JavaScriptとの連携
+
+UIWebViewのshouldStartLoadWithRequestはHTTPリクエストが発生する度に呼び出されます。
+この機能を利用して、JavaScriptとネイティブの処理間で値の受け渡しを行います。
+1. JavaScriptで任意のURLをしてiFrameを作成
+2. shouldStartLoadWithRequestでそのURLを捉えてネイティブの処理を実行
+3. WebViewのstringByEvaluatingJavaScriptFromStringでJavaScript上に定義した関数を呼び出す
+
+
+### 広告がタップされた際の処理
+
+配信される広告はiFarmeを利用するケースがあります。
+こうした広告をタップすると広告が表示されているiFrameの枠内でページが遷移されたり、期待する挙動になりません。
+広告がタップされたらブラウザアプリを起動させて遷移先のページを表示させるのが妥当です。
+こうした挙動を実現するには、下記のようにします。
+
+1. 管理ツール上でゾーンの設定を編集し、広告URLに含める任意のキーワードを登録
+2. shouldStartLoadWithRequestで登録キーワードを含むURLを捉えたら、広告のタップによるものと判断
+3. そのURLをブラウザアプリで開く
+
 
 ```
-@import AdSupport;
-
-// アプリの各種データを取得するクラスです。
-@implementation AppData
-
-// バンドルIDを取得
-+ (NSString *)bundleId {
-    return [[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleIdentifier"];
-}
-
-// LAT (Limit Ad Tracking)広告追跡可否 を取得
-+ (BOOL)canTracking {
-    if (NSClassFromString(@"ASIdentifierManager")) {
-        return [[ASIdentifierManager sharedManager] isAdvertisingTrackingEnabled];
-    }
-    return NO;
-}
-
-// IDFAを取得
-+ (NSString *)idfa {
-    if (NSClassFromString(@"ASIdentifierManager")) {
-        return [[[ASIdentifierManager sharedManager] advertisingIdentifier] UUIDString];
-    }
-    return @"";
-}
-```
-
-#### ViewControllerの編集
-
-[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView/SDKlessUIWebView)のViewController.mファイルを参考に、ViewController.mファイルに以下を追記する対応をしてください。
-
-```
-// 例
-@implementation ViewController {
-    NSArray *_keywords; // 外部ブラウザ起動用キーワードを保持する
-}
 
 // 略
 
@@ -99,7 +120,7 @@
 
     NSURL *url = [request URL];
     NSString *urlString = [[request URL] absoluteString];
-    
+
     // HTML側から呼ばれるネイティブ処理。ネイティブ側でIDFA、LAT、バンドルIDを取得し、HTML側に戻す。
     // また、HTML側で設定してある外部ブラウザ起動用キーワードもここで受け取っている。
     if ([[url scheme] isEqualToString:@"gnjsscheme"]) {
@@ -128,10 +149,37 @@
 }
 ```
 
-### ログ出力
+## 実装後の確認方法
+広告タグを設置して、WebView内に広告が表示されていても
+RTBのパラメータが正しく設定されていなければRTBは行われません。
 
-[ログ出力](Ad-Settings-iOS#logging)を参考に正しくIDFAなどが設定されているかどうかを確認してください。
+パラメータが正しくされているか確認する方法としてログ出力の方法が用意されています。
+下記のタグをパラメータ設定処理の後に設置してください。
+コンソールにログが出力されるようになります。
 
-# アプリの申請
+```
+<script type='text/javascript' src='http://js.gsspcln.jp/l/jssdk_debug.js'></script>
+```
 
-申請時のIDFA利用に関する項目の選択は、[[こちらのページ|iOS App Submission]]を参考にしてください。
+
+・パラメータの設定に成功している場合のログ
+
+```
+idfa=xxx　 (xxxにはアプリから取得した値が表示される)
+lat=xxx
+bundle=xxx
+```
+
+・パラメータの設定に失敗している場合のログ
+
+```
+idfa=undifined
+lat=undifined
+bundle=undifined
+```
+
+
+# アプリの審査申し込みの注意
+
+IDFAを広告配信に使用する場合、IDFAの使用を申告する必要があります。
+詳細は[[こちらのページ|iOS App Submission]]をご覧ください。
