@@ -1,11 +1,13 @@
 # iOS WKWebViewで広告を表示する場合の実装
 
 [[WebView内の広告タグ導入|JavaScript Ad SDK for WebView in App]]の詳細な実装について紹介します。
+
 サンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)にあります。
 以下ではサンプルを参考に実装の説明をしています。
 
 ## 注意事項
 正常にWebView内に広告を表示させるため、App Transport Securityの設定を変更する必要があります。
+
 配信される広告の中にはHTTPSによる通信に対応していないものもあるため、全てのHTTP通信を許可します。
 アプリの Info.plist に以下の記述を追記してください。
 
@@ -37,8 +39,13 @@ WebViewで表示させるページ内に広告タグを設置します。
 ## アプリ情報の取得
 
 RTBで使用するパラメータに設定する項目はIDFA、LAT、バンドルIDです。
-アプリ情報の取得方法は、[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)のAppData.h/AppData.mファイルを参考にしてください。
-IDFAおよびLATを取得するにはAdSupportをインポートします。
+
+アプリ情報の取得方法は、[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)AppData.h/AppData.mを参考にしてください。
+IDFAおよびLATを取得するにはAdSupportをインポートする必要があります。
+
+またIDFAを使用する場合は、アプリ審査する際にIDFAの使用を申告する必要があります。
+詳細は[[こちらのページ|iOS App Submission]]をご覧ください。
+
 
 
 ## WebViewの制御
@@ -55,6 +62,7 @@ WebViewの処理内で
 
 WKWebViewではネイティブ処理側で作成したJavaScriptをWebView内で実行可能です。
 この機能を利用して、JavaScriptとネイティブの処理間で値の受け渡しを行います。
+
 1. ネイティブ処理内でWebViewで実行するJavaScriptの雛形を用意
 2. 各種パラメータを取得してJavaScriptの雛形に埋め込む
 3. WebViewページ読み込み時にこのJavaScriptを差し込むように登録
@@ -108,6 +116,7 @@ WKWebViewではネイティブ処理側で作成したJavaScriptをWebView内で
 ### 広告がタップされた際の処理
 配信される広告はiFarmeを利用するケースがあります。
 こうした広告をタップすると広告が表示されているiFrameの枠内でページが遷移されたり、期待する挙動になりません。
+
 広告がタップされたらブラウザアプリを起動させて遷移先のページを表示させるのが妥当です。
 こうした挙動を実現するには、下記のようにします。
 
@@ -168,7 +177,7 @@ bundle=undifined
 ```
 
 
-## アプリの審査申し込みの注意
+## アプリ審査に申し込む際の注意
 
-IDFAを広告配信に使用する場合、IDFAの使用を申告する必要があります。
+アプリの審査時に広告ID(IDFA)の使用に関する質問があります。広告配信に使用するため、適切に回答してください。
 詳細は[[こちらのページ|iOS App Submission]]をご覧ください。

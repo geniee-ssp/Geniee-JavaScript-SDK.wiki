@@ -1,6 +1,7 @@
 # iOS UIWebViewで広告を表示する場合の実装
 
 [[WebView内の広告タグ導入|JavaScript Ad SDK for WebView in App]]の詳細な実装について紹介します。
+
 サンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView)にあります。
 以下ではサンプルを参考に実装の説明をしています。
 
@@ -76,6 +77,7 @@ WebViewで表示させるページ内に広告タグを設置します。
 ## アプリ情報の取得
 
 RTBで使用するパラメータに設定する項目はIDFA、LAT、バンドルIDです。
+
 アプリ情報の取得方法は、[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView/SDKlessUIWebView)のAppData.h/AppData.mを参考にしてください。
 IDFAおよびLATを取得するにはAdSupportをインポートする必要があります。
 
@@ -96,6 +98,7 @@ WebViewの処理内で
 
 UIWebViewのshouldStartLoadWithRequestはHTTPリクエストが発生する度に呼び出されます。
 この機能を利用して、JavaScriptとネイティブの処理間で値の受け渡しを行います。
+
 1. JavaScriptで任意のURLをしてiFrameを作成
 2. shouldStartLoadWithRequestでそのURLを捉えてネイティブの処理を実行
 3. WebViewのstringByEvaluatingJavaScriptFromStringでJavaScript上に定義した関数を呼び出す
@@ -105,6 +108,7 @@ UIWebViewのshouldStartLoadWithRequestはHTTPリクエストが発生する度�
 
 配信される広告はiFarmeを利用するケースがあります。
 こうした広告をタップすると広告が表示されているiFrameの枠内でページが遷移されたり、期待する挙動になりません。
+
 広告がタップされたらブラウザアプリを起動させて遷移先のページを表示させるのが妥当です。
 こうした挙動を実現するには、下記のようにします。
 
@@ -183,7 +187,7 @@ bundle=undifined
 ```
 
 
-# アプリの審査申し込みの注意
+## アプリ審査に申し込む際の注意
 
-IDFAを広告配信に使用する場合、IDFAの使用を申告する必要があります。
+アプリの審査時に広告ID(IDFA)の使用に関する質問があります。広告配信に使用するため、適切に回答してください。
 詳細は[[こちらのページ|iOS App Submission]]をご覧ください。
