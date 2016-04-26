@@ -2,13 +2,15 @@
 
 JavaScriptで処理が行われる広告タグはWebサイトをブラウザで閲覧する際と同様に、スマートフォンアプリのWebView内でも機能し広告を表示します。  
 しかし、ブウラウザで閲覧される広告とアプリのWebViewで閲覧される広告ではRTB(リアルタイム入札)を有効にする設定が異なります。
+
 このドキュメントではWebViewを使用したアプリにおける広告タグの導入方法を紹介します。
 
 ## タグの設置
 
 WebViewが読み込むページに、管理ツールで登録したタグを設置します。
-そしてアプリを起動すると広告は表示されるようになります。
-しかしこの状態ではRTBは行われません。
+そしてアプリを起動すると設置した箇所に広告が表示されるようになります。
+
+しかし、広告は表示されていますが、この状態ではRTBは行われていません。
 
 ```
 <html>
@@ -58,43 +60,10 @@ RTBに使用するパラメータはアプリのネイティブ処理で取得�
 そしてWebVeiw内のJavaScriptで利用できるように連携しなければなりません。
 この実装方法はプラットフォームによって異なります。
 
-各プラットフォーム毎に下記のページで詳細を紹介します。
-
-* [[iOS UIWebViewを使用する場合|Ad Settings for iOS UIWebView]]
-* [[iOS WkWebViewを使用する場合|Ad Settings for iOS WKWebView]]
-* Androidの場合
+各プラットフォーム毎に下記のページで詳細を紹介しますので参考にしてください。iOSではUIWebViewとWkWebViewで機能がことなりますので
 
 
-### <a name="logging">ログ出力
+* [[iOSのUIWebViewを使用する場合|Ad Settings for iOS UIWebView]]
+* [[iOSのWKWebViewを使用する場合|Ad Settings for iOS WKWebView]]
+* [[AndroidのWebViewを使用する場合|Ad Settings for Android WebView]]
 
-RTBに使用するパラメータが設定されていなくても広告自体は表示されます。
-
-しかし、RTBは行われません。
-
-パラメータが正しくされているか確認する方法としてログ出力の方法が用意されています。
-
-下記のタグをパラメータ設定処理の後に設置してください。
-
-```
-<script type='text/javascript' src='http://js.gsspcln.jp/l/jssdk_debug.js'></script>
-```
-
-#### コンソールの出力
-
-・パラメータの設定に成功している場合
-
-```
-idfa=xxx　 (xxxにはアプリから取得した値が表示される)
-lat=xxx
-bundle=xxx
-```
-
-・パラメータの設定に失敗している場合
-
-```
-idfa=undifined
-lat=undifined
-bundle=undifined
-```
-
-WebVeiw内のコンソールの出力は、SafariからWebインスペクターを起動して確認できます。
