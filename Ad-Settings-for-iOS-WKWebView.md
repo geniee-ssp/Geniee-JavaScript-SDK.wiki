@@ -133,3 +133,7 @@ WKWebView:decidePolicyForNavigationActionメソッドに、以下のように広
 ### ログ出力
 
 [ログ出力](Ad-Settings-iOS#logging)を参考に正しくIDFAなどが設定されているかどうかを確認してください。
+
+# アプリの申請
+
+申請時のIDFA利用に関する項目の選択は、[[こちらのページ|iOS App Submission]]を参考にしてください。
