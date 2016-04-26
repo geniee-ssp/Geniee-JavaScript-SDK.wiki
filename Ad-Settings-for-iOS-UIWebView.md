@@ -1,10 +1,13 @@
 # iOS UIWebViewで広告を表示する場合の実装
 
-実装のサンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView)にあります。
-以下ではサンプルを参考に実装の方法を説明します。
+[WebView内の広告タグ導入|JavaScript Ad SDK for WebView in App]の詳細な実装について紹介します。
+サンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView)にあります。
+以下ではサンプルを参考に実装の説明をしています。
 
 ## 注意事項
-正常にWebView内に広告を表示させるため、App Transport Securityの設定を変更する必要があります。
+正常にWebView内に広告を表示させるため、App Transport Securityの設定を変更する必要があります。  
+
+
 配信される広告の中にはHTTPSによる通信に対応していないものもあるため、全てのHTTP通信を許可します。
 アプリの Info.plist に以下の記述を追記してください。
 
