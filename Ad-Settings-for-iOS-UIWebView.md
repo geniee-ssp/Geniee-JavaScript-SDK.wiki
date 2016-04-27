@@ -36,7 +36,7 @@
 WebViewで表示させるページ内に広告タグを設置します。
 そして、その広告タグが呼び出される前にJavaScript上でアプリの各種情報をグローバル変数に設定します。
 
-[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/iOS-Samples/UIWebViewSample/UIWebViewSample/test.html)のtest.htmlでは
+[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/UIWebViewSample/UIWebViewSample/test.html)のtest.htmlでは
 まずiFrameを作成してネイティブの処理を呼び出し、アプリの情報を取得します。
 さらにその処理がJavaScriptを呼び出してアプリの情報を引き渡すことを可能にしています。
 
