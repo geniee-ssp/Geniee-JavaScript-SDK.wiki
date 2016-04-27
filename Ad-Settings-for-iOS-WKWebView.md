@@ -33,20 +33,18 @@
 ## WebViewで表示させるページの編集
 
 WebViewで表示させるページ内に広告タグを設置します。
-サンプルの[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)を参考にしてください。
+サンプルの[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/WKWebViewSample/WKWebViewSample)を参考にしてください。
 
 
 ## アプリ情報の取得
 
 RTBで使用するパラメータに設定する項目はIDFA、LAT、バンドルIDです。
 
-アプリ情報の取得方法は、[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)AppData.h/AppData.mを参考にしてください。
+アプリ情報の取得方法は、[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/WKWebViewSample/WKWebViewSample)のAppData.h/AppData.mを参考にしてください。
 IDFAおよびLATを取得するにはAdSupportをインポートする必要があります。
 
 またIDFAを使用する場合は、アプリ審査する際にIDFAの使用を申告する必要があります。
 詳細は[[こちらのページ|iOS App Submission]]をご覧ください。
-
-
 
 ## WebViewの制御
 
@@ -55,8 +53,7 @@ WebViewの処理内で
 * 広告がタップされた際の処理
 を制御します。
 
-[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)のViewController.h/ViewController.mファイルを参考にしてください。
-
+[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/WKWebViewSample/WKWebViewSample)のViewController.h/ViewController.mファイルを参考にしてください。
 
 ### JavaScriptとの連携
 
@@ -76,42 +73,19 @@ WKWebViewではネイティブ処理側で作成したJavaScriptをWebView内で
         [NSString stringWithFormat:@"var geparams = window.geparams || {}; "
                                    @"geparams.lat = %@; geparams.idfa = '%@'; geparams.bundle = '%@';",
                                    ![AppData canTracking] ? @(true) : @(false), [AppData idfa], [AppData bundleId]];
-    WKUserScript *userScriptSetParams = [[WKUserScript alloc]
-          initWithSource:setParams
-           injectionTime:WKUserScriptInjectionTimeAtDocumentStart
-        forMainFrameOnly:YES];
+    
+    WKUserScript *userScriptSetParams = [[WKUserScript alloc] initWithSource:setParams
+                                                               injectionTime:WKUserScriptInjectionTimeAtDocumentStart
+                                                            forMainFrameOnly:YES];
 
-    // HTML側で指定している外部ブラウザ起動用キーワード(clickkeywords)をネイティブ側から取得する処理
-    NSString *getKeywords =
-        [NSString stringWithFormat:@"window.webkit.messageHandlers.bridgeKeywords.postMessage(clickkeywords);"];
-    WKUserScript *userScriptKeywords = [[WKUserScript alloc]
-          initWithSource:getKeywords
-           injectionTime:WKUserScriptInjectionTimeAtDocumentEnd
-        forMainFrameOnly:YES];
-
-    WKUserContentController *userContentController =
-        [[WKUserContentController alloc] init];
+    WKUserContentController *userContentController = [[WKUserContentController alloc] init];
     [userContentController addUserScript:userScriptSetParams];
-    [userContentController addUserScript:userScriptKeywords];
-    [userContentController addScriptMessageHandler:self name:@"bridgeKeywords"];
 
     WKWebViewConfiguration *configuration = [[WKWebViewConfiguration alloc] init];
     configuration.userContentController = userContentController;
     return configuration;
 }
-
-// HTML側で指定している外部ブラウザ起動用キーワード(clickkeywords)をネイティブ側で取得する処理
-- (void)userContentController:(WKUserContentController *)userContentController
-      didReceiveScriptMessage:(WKScriptMessage *)message {
-    if ([message.name isEqualToString:@"bridgeKeywords"]) {
-        if ([message.body isKindOfClass:[NSArray class]]) {
-            keywords = [NSArray arrayWithArray:message.body];
-        }
-    }
-}
 ```
-
-
 
 ### 広告がタップされた際の処理
 配信される広告はiFarmeを利用するケースがあります。
@@ -133,14 +107,13 @@ WKWebViewではネイティブ処理側で作成したJavaScriptをWebView内で
     NSURL *url = navigationAction.request.URL;
     NSString *urlString = [url absoluteString];
 
-    // 広告がタップされた際の処理
-    // HTML側で指定した外部キーワードが含まれていたら外部ブラウザで開くよう処理
-    for (NSString *keyword in keywords) {
-        if ([urlString rangeOfString:keyword].location != NSNotFound) {
-            [[UIApplication sharedApplication] openURL:url];
-            decisionHandler(WKNavigationActionPolicyCancel);
-            return;
-        }
+    // URLに外部ブラウザで起動するためのキーワードが含まれていたら外部ブラウザで開く処理
+    // (広告に管理画面で設定したキーワードが設定され、広告をタップすると外部ブラウザで開く処理を実現する)
+    // 下の例の、@"外部ブラウザ起動用キーワード"を登録済みのものに書き換える。
+    if ([urlString rangeOfString:@"外部ブラウザ起動用キーワード"].location != NSNotFound) {
+        [[UIApplication sharedApplication] openURL:url];
+        decisionHandler(WKNavigationActionPolicyCancel);
+        return;
     }
     decisionHandler(WKNavigationActionPolicyAllow);
 }
