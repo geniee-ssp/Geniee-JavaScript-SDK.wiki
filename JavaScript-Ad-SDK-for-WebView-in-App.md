@@ -60,8 +60,7 @@ RTBに使用するパラメータはアプリのネイティブ処理で取得�
 そしてWebVeiw内のJavaScriptで利用できるように連携しなければなりません。
 この実装方法はプラットフォームによって異なります。
 
-各プラットフォーム毎に下記のページで詳細を紹介しますので参考にしてください。iOSではUIWebViewとWkWebViewで機能がことなりますので
-
+各プラットフォーム毎に下記のページで詳細を紹介しますので参考にしてください。iOSではUIWebViewとWkWebViewで機能がことなりますので両方紹介します。
 
 * [[iOSのUIWebViewを使用する場合|Ad Settings for iOS UIWebView]]
 * [[iOSのWKWebViewを使用する場合|Ad Settings for iOS WKWebView]]
