@@ -123,7 +123,6 @@ UIWebViewのshouldStartLoadWithRequestはHTTPリクエストが発生する度�
     NSString *urlString = [[request URL] absoluteString];
 
     // HTML側から呼ばれるネイティブ処理。ネイティブ側でIDFA、LAT、バンドルIDを取得し、HTML側に戻す。
-    // また、HTML側で設定してある外部ブラウザ起動用キーワードもここで受け取っている。
     if ([[url scheme] isEqualToString:@"gnjsscheme"]) {
         if ([[url resourceSpecifier] hasPrefix:@"call_native"]) {
             NSString *js = [NSString stringWithFormat:@"gnjs_setParameters(%@, '%@', '%@');", ![AppData canTracking] ? @(true) : @(false), [AppData idfa], [AppData bundleId]];
