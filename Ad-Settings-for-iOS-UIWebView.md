@@ -36,7 +36,7 @@
 WebViewで表示させるページ内に広告タグを設置します。
 そして、その広告タグが呼び出される前にJavaScript上でアプリの各種情報をグローバル変数に設定します。
 
-[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView/SDKlessUIWebView)のtest.htmlでは
+[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/iOS-Samples/UIWebViewSample/UIWebViewSample/test.html)のtest.htmlでは
 まずiFrameを作成してネイティブの処理を呼び出し、アプリの情報を取得します。
 さらにその処理がJavaScriptを呼び出してアプリの情報を引き渡すことを可能にしています。
 
@@ -72,7 +72,7 @@ WebViewで表示させるページ内に広告タグを設置します。
 
 RTBで使用するパラメータに設定する項目はIDFA、LAT、バンドルIDです。
 
-アプリ情報の取得方法は、[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView/SDKlessUIWebView)のAppData.h/AppData.mを参考にしてください。
+アプリ情報の取得方法は、[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/UIWebViewSample/UIWebViewSample/)のAppData.h/AppData.mを参考にしてください。
 IDFAおよびLATを取得するにはAdSupportをインポートする必要があります。
 
 またIDFAを使用する場合は、アプリ審査する際にIDFAの使用を申告する必要があります。
@@ -86,7 +86,7 @@ WebViewの処理内で
 * 広告がタップされた際の処理
 を制御します。
 
-[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessUIWebView/SDKlessUIWebView)のViewController.h/ViewController.mファイルを参考にしてください。
+[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/UIWebViewSample/UIWebViewSample/)のViewController.h/ViewController.mファイルを参考にしてください。
 
 ### JavaScriptとの連携
 
@@ -126,24 +126,18 @@ UIWebViewのshouldStartLoadWithRequestはHTTPリクエストが発生する度�
     // また、HTML側で設定してある外部ブラウザ起動用キーワードもここで受け取っている。
     if ([[url scheme] isEqualToString:@"gnjsscheme"]) {
         if ([[url resourceSpecifier] hasPrefix:@"call_native"]) {
-            _keywords = @[];
-            NSArray *tmp = [[url resourceSpecifier] componentsSeparatedByString:@"?"];
-            if ([tmp count] > 1) {
-                _keywords = [NSArray arrayWithArray:[tmp[1] componentsSeparatedByString:@","]];
-            }
             NSString *js = [NSString stringWithFormat:@"gnjs_setParameters(%@, '%@', '%@');", ![AppData canTracking] ? @(true) : @(false), [AppData idfa], [AppData bundleId]];
             [webView stringByEvaluatingJavaScriptFromString:js];
         }
         return NO;
     }
 
-    // 広告がタップされた際の処理
-    // HTML側で指定した外部キーワードが含まれていたら外部ブラウザで開くよう処理
-    for (NSString *keyword in _keywords) {
-        if ([urlString rangeOfString:keyword].location != NSNotFound) {
-            [[UIApplication sharedApplication] openURL:url];
-            return NO;
-        }
+    // URLに外部ブラウザで起動するためのキーワードが含まれていたら外部ブラウザで開く処理
+    // (広告に管理画面で設定したキーワードが設定され、広告をタップすると外部ブラウザで開く処理を実現する)
+    // 下の、@"外部ブラウザ起動用キーワード"を書き換える。
+    if ([urlString rangeOfString:@"外部ブラウザ起動用キーワード"].location != NSNotFound) {
+        [[UIApplication sharedApplication] openURL:url];
+        return NO;
     }
 
     return YES;
