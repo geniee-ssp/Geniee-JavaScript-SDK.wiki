@@ -1,4 +1,4 @@
-[[導入方法|JavaScript Ad SDK for WebView in App]]
+**[[導入方法|JavaScript Ad SDK for WebView in App]]**
 
 **実装例**
 
