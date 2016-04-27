@@ -2,7 +2,7 @@
 
 [[WebView内の広告タグ導入|JavaScript Ad SDK for WebView in App]]の詳細な実装について紹介します。
 
-サンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/SDKlessWKWebView)にあります。
+サンプルは[こちら](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/WKWebViewSample)にあります。
 以下ではサンプルを参考に実装の説明をしています。
 
 ## 注意事項
