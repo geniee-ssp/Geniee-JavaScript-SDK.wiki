@@ -97,22 +97,7 @@ UIWebViewのshouldStartLoadWithRequestはHTTPリクエストが発生する度�
 2. shouldStartLoadWithRequestでそのURLを捉えてネイティブの処理を実行
 3. WebViewのstringByEvaluatingJavaScriptFromStringでJavaScript上に定義した関数を呼び出す
 
-
-### 広告がタップされた際の処理
-
-配信される広告はiFarmeを利用するケースがあります。
-こうした広告をタップすると広告が表示されているiFrameの枠内でページが遷移されたり、期待する挙動になりません。
-
-広告がタップされたらブラウザアプリを起動させて遷移先のページを表示させるのが妥当です。
-こうした挙動を実現するには、下記のようにします。
-
-1. 管理ツール上でゾーンの設定を編集し、広告URLに含める任意のキーワードを登録
-2. shouldStartLoadWithRequestで登録キーワードを含むURLを捉えたら、広告のタップによるものと判断
-3. そのURLをブラウザアプリで開く
-
-
 ```
-
 // 略
 
 - (BOOL)webView:(UIWebView *)_webView
@@ -130,6 +115,37 @@ UIWebViewのshouldStartLoadWithRequestはHTTPリクエストが発生する度�
         }
         return NO;
     }
+
+    // 略
+
+    return YES;
+}
+```
+
+### 広告がタップされた際の処理
+
+配信される広告はiFarmeを利用するケースがあります。
+こうした広告をタップすると広告が表示されているiFrameの枠内でページが遷移されたり、期待する挙動になりません。
+
+広告がタップされたらブラウザアプリを起動させて遷移先のページを表示させるのが妥当です。
+こうした挙動を実現するには、下記のようにします。
+
+1. 管理ツール上でゾーンの設定を編集し、広告URLに含める任意のキーワードを登録
+2. shouldStartLoadWithRequestで登録キーワードを含むURLを捉えたら、広告のタップによるものと判断
+3. そのURLをブラウザアプリで開く
+
+
+```
+// 略
+
+- (BOOL)webView:(UIWebView *)_webView
+    shouldStartLoadWithRequest:(NSURLRequest *)request
+                navigationType:(UIWebViewNavigationType)navigationType {
+
+    NSURL *url = [request URL];
+    NSString *urlString = [[request URL] absoluteString];
+
+    // 略
 
     // URLに外部ブラウザで起動するためのキーワードが含まれていたら外部ブラウザで開く処理
     // (広告に管理画面で設定したキーワードが設定され、広告をタップすると外部ブラウザで開く処理を実現する)
