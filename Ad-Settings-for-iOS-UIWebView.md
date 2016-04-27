@@ -52,12 +52,6 @@ WebViewで表示させるページ内に広告タグを設置します。
          geparams.bundle = bundle;
      }
 
-     // ネイティブを呼び出すようのURLを作成。外部ブラウザ起動用キーワードが設定されていればそれも渡す。
-     var url ="gnjsscheme:call_native";
-     if (typeof clickkeywords !== 'undefined') {
-         url += "?" + clickkeywords;
-     }
-
      // 以下の処理でネイティブの処理を呼び出します。
      //　処理の流れ
      //  1. iframeを作成
@@ -66,7 +60,7 @@ WebViewで表示させるページ内に広告タグを設置します。
      //  4. setParametersがネイティブ実装から呼び出される。
      (function() {
          var iframe = document.createElement("iframe");
-         iframe.src = url; //呼び出すネイティブ処理のurl
+         iframe.src = "gnjsscheme:call_native"; // ネイティブを呼び出すようのURLを作成
          iframe.setAttribute("style", "display:none; width:0; height:0;");
          var cs = document.currentScript;
          cs.parentNode.insertBefore(iframe, cs);
