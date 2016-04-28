@@ -30,6 +30,7 @@ WebViewが読み込むページに、管理ツールで登録したタグを設�
 * idfa (iOSでは"Identification For Advertisers"、Androidでは"Advertising ID")
 * lat (Limit Ad Tracking)
 * bundle (iOSでは"Bundle Id"、Androidでは"Package Name")
+* キャリア(MCC+MNC) (例として"44020"のような文字列。SIMが無い端末では利用されません)
 
 上記のパラメータをグローバル変数geparamsに設定すると広告タグがRTBに使用します。
 
@@ -44,9 +45,10 @@ WebViewが読み込むページに、管理ツールで登録したタグを設�
       var geparams = {};
       
       // アプリから取得した値を設定する
-      geparams.idfa = 'xxxx';
-      geparams.lat =  false;  　　
-      geparams.bundle = 'xxx'; 
+      geparams.idfa = 'xxx';
+      geparams.lat =  false;
+      geparams.bundle = 'xxx';
+      geparams.carrier = 'xxx';
     </script>
 
     <script type="text/javascript" src="発行した広告タグ.js"></script>

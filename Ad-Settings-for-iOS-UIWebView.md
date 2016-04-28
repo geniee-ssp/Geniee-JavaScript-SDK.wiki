@@ -26,7 +26,7 @@
     * WebViewを表示するクラスです。
     * このサンプルではローカルのtest.htmlを読み込んでいます。
 * AppData.m
-    * IDFAやLAT、バンドルIDの取得を行っているクラスです。
+    * IDFAやLAT、バンドルID、キャリアの取得を行っているクラスです。
 * test.html
     * WebViewで表示させるページです。
 
@@ -46,10 +46,11 @@ WebViewで表示させるページ内に広告タグを設置します。
      var geparams = window.geparams || {};
 
      // グローバル変数geparamsにIDFA等をセットする関数。ネイティブから呼び出されます。
-     function gnjs_setParameters(lat, idfa, bundle) {
+     function gnjs_setParameters(lat, idfa, bundle, carrier) {
          geparams.lat = lat;
          geparams.idfa = idfa;
          geparams.bundle = bundle;
+         if (carrier) { geparams.carrier = carrier; }
      }
 
      // 以下の処理でネイティブの処理を呼び出します。
@@ -70,10 +71,10 @@ WebViewで表示させるページ内に広告タグを設置します。
 
 ## アプリ情報の取得
 
-RTBで使用するパラメータに設定する項目はIDFA、LAT、バンドルIDです。
+RTBで使用するパラメータに設定する項目はIDFA、LAT、バンドルID、キャリアです。
 
 アプリ情報の取得方法は、[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/UIWebViewSample/UIWebViewSample/)のAppData.h/AppData.mを参考にしてください。
-IDFAおよびLATを取得するにはAdSupportをインポートする必要があります。
+IDFAおよびLATを取得するにはAdSupportを、キャリアを取得するにはCoreTelephonyをインポートする必要があります。
 
 またIDFAを使用する場合は、アプリ審査する際にIDFAの使用を申告する必要があります。
 詳細は[[こちらのページ|iOS App Submission]]をご覧ください。
@@ -107,10 +108,10 @@ UIWebViewのshouldStartLoadWithRequestはHTTPリクエストが発生する度�
     NSURL *url = [request URL];
     NSString *urlString = [[request URL] absoluteString];
 
-    // HTML側から呼ばれるネイティブ処理。ネイティブ側でIDFA、LAT、バンドルIDを取得し、HTML側に戻す。
+    // HTML側から呼ばれるネイティブ処理。ネイティブ側でIDFA、LAT、バンドルID、キャリアを取得し、HTML側に戻す。
     if ([[url scheme] isEqualToString:@"gnjsscheme"]) {
         if ([[url resourceSpecifier] hasPrefix:@"call_native"]) {
-            NSString *js = [NSString stringWithFormat:@"gnjs_setParameters(%@, '%@', '%@');", ![AppData canTracking] ? @(true) : @(false), [AppData idfa], [AppData bundleId]];
+            NSString *js = [NSString stringWithFormat:@"gnjs_setParameters(%@, '%@', '%@', '%@');", ![AppData canTracking] ? @(true) : @(false), [AppData idfa], [AppData bundleId], [AppData carrierCode]];
             [webView stringByEvaluatingJavaScriptFromString:js];
         }
         return NO;
@@ -181,6 +182,7 @@ iOSではWebインスペクターでコンソールのログを確認できま�
 idfa=xxx　 (xxxにはアプリから取得した値が表示される)
 lat=xxx
 bundle=xxx
+carrier=xxx
 ```
 
 ・パラメータの設定に失敗している場合のログ
@@ -189,6 +191,7 @@ bundle=xxx
 idfa=undifined
 lat=undifined
 bundle=undifined
+carrier=undefined
 ```
 
 

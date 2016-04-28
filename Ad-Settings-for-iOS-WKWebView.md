@@ -38,10 +38,10 @@ WebViewで表示させるページ内に広告タグを設置します。
 
 ## アプリ情報の取得
 
-RTBで使用するパラメータに設定する項目はIDFA、LAT、バンドルIDです。
+RTBで使用するパラメータに設定する項目はIDFA、LAT、バンドルID、キャリアです。
 
 アプリ情報の取得方法は、[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/WKWebViewSample/WKWebViewSample)のAppData.h/AppData.mを参考にしてください。
-IDFAおよびLATを取得するにはAdSupportをインポートする必要があります。
+IDFAおよびLATを取得するにはAdSupportを、キャリアを取得するにはCoreTelephonyをインポートする必要があります。
 
 またIDFAを使用する場合は、アプリ審査する際にIDFAの使用を申告する必要があります。
 詳細は[[こちらのページ|iOS App Submission]]をご覧ください。
@@ -68,11 +68,14 @@ WKWebViewではネイティブ処理側で作成したJavaScriptをWebView内で
 ```
 - (WKWebViewConfiguration *)createConfiguration {
 
-    // ネイティブでIDFAやLAT、バンドルIDを取得し、HTML側に渡す処理
+    // ネイティブでIDFAやLAT、バンドルID、キャリアを取得し、HTML側に渡す処理
     NSString *setParams =
         [NSString stringWithFormat:@"var geparams = window.geparams || {}; "
                                    @"geparams.lat = %@; geparams.idfa = '%@'; geparams.bundle = '%@';",
                                    ![AppData canTracking] ? @(true) : @(false), [AppData idfa], [AppData bundleId]];
+    if ([AppData carrierCode]) {
+        setParams = [setParams stringByAppendingFormat:@"geparams.carrier = '%@';", [AppData carrierCode]];
+    }
     
     WKUserScript *userScriptSetParams = [[WKUserScript alloc] initWithSource:setParams
                                                                injectionTime:WKUserScriptInjectionTimeAtDocumentStart
@@ -141,6 +144,7 @@ iOSではWebインスペクターでコンソールのログを確認できま�
 idfa=xxx　 (xxxにはアプリから取得した値が表示される)
 lat=xxx
 bundle=xxx
+carrier=xxx
 ```
 
 ・パラメータの設定に失敗している場合のログ
@@ -149,6 +153,7 @@ bundle=xxx
 idfa=undifined
 lat=undifined
 bundle=undifined
+carrier=undefined
 ```
 
 
