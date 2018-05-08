@@ -77,24 +77,24 @@ And When using IDFA, it is necessary to declare the use of IDFA at the time of a
 
 ## Control of WebView
 
-WebViewの処理内で
-* JavaScriptとの連携
-* 広告がタップされた際の処理
-を制御します。
+Within WebView processing
 
-[サンプル](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/UIWebViewSample/UIWebViewSample/)のViewController.h/ViewController.mファイルを参考にしてください。
+Cooperation with JavaScript
+Control what happens when an ad is tapped.
 
-### JavaScriptとの連携
+Please check the [Sample](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/UIWebViewSample/UIWebViewSample/)
+ ViewController.h / ViewController.m
 
-UIWebViewのshouldStartLoadWithRequestはHTTPリクエストが発生する度に呼び出されます。
-この機能を利用して、JavaScriptとネイティブの処理間で値の受け渡しを行います。
+### Cooperation with JavaScript
 
-1. JavaScriptで任意のURLをしてiFrameを作成
-2. shouldStartLoadWithRequestでそのURLを捉えてネイティブの処理を実行
-3. WebViewのstringByEvaluatingJavaScriptFromStringでJavaScript上に定義した関数を呼び出す
+The UIWebView shouldStartLoadWithRequest is called each time an HTTP request occurs.
+This function is used to pass values between JavaScript and native processing.
 
+1. Create an iframe with an arbitrary URL in JavaScript
+2. Capture that URL with shouldStartLoadWithRequest and perform native processing
+3. Call a function defined on JavaScript with WebView's stringByEvaluatingJavaScriptFromString
 ```
-// 略
+// ,,,
 
 - (BOOL)webView:(UIWebView *)_webView
     shouldStartLoadWithRequest:(NSURLRequest *)request
@@ -112,27 +112,26 @@ UIWebViewのshouldStartLoadWithRequestはHTTPリクエストが発生する度�
         return NO;
     }
 
-    // 略
+    // ,,,
 
     return YES;
 }
 ```
 
-### 広告がタップされた際の処理
+### Processing when advertisement is tapped
 
-配信される広告はiFarmeを利用するケースがあります。
-こうした広告をタップすると広告が表示されているiFrameの枠内でページが遷移されたり、期待する挙動になりません。
+There are cases where iFarme is used for the advertisement to be delivered.
+Tapping on these ads will cause the page to transition within the framework of the iframe where the ad is shown or will not behave as expected
 
-広告がタップされたらブラウザアプリを起動させて遷移先のページを表示させるのが妥当です。
-こうした挙動を実現するには、下記のようにします。
+When the ad is tapped it is reasonable to activate the browser application and display the transition destination page.
+In order to realize such behavior, we do as follows.
 
-1. 管理ツール上でゾーンの設定を編集し、広告URLに含める任意のキーワードを登録
-2. shouldStartLoadWithRequestで登録キーワードを含むURLを捉えたら、広告のタップによるものと判断
-3. そのURLをブラウザアプリで開く
-
+1. Edit the zone settings on the management tool and register any keywords to include in the ad URL
+2. If you capture the URL containing the registered keyword with shouldStartLoadWithRequest, it is judged that it is due to tap of advertisement
+3. Open the URL in the browser application
 
 ```
-// 略
+// ,,,
 
 - (BOOL)webView:(UIWebView *)_webView
     shouldStartLoadWithRequest:(NSURLRequest *)request
@@ -141,13 +140,13 @@ UIWebViewのshouldStartLoadWithRequestはHTTPリクエストが発生する度�
     NSURL *url = [request URL];
     NSString *urlString = [[request URL] absoluteString];
 
-    // 略
+    // ,,,
 
-    // URLに外部ブラウザで起動するためのキーワードが含まれていたら外部ブラウザで開く処理
-    // (広告に管理画面で設定したキーワードが設定され、広告をタップすると外部ブラウザで開く処理を実現する)
-    // 下の例の、@"外部ブラウザ起動用キーワード"を登録済みのものに書き換える。
+    // Processing to open in external browser if URL contains keyword for starting with external browser
+    // (Keywords set on the advertisement screen are set, and when you tap on the advertisement, processing to open in the external browser is realized)
+    // Rewrite @ "external browser activation keyword" in the example below to registered one.
     if (navigationType == UIWebViewNavigationTypeLinkClicked) {
-        if ([urlString rangeOfString:@"外部ブラウザ起動用キーワード"].location != NSNotFound) {
+        if ([urlString rangeOfString:@"Keyword for starting external browser"].location != NSNotFound) {
             [[UIApplication sharedApplication] openURL:url];
             return NO;
         }
@@ -157,30 +156,29 @@ UIWebViewのshouldStartLoadWithRequestはHTTPリクエストが発生する度�
 }
 ```
 
-## 実装後の確認方法
-広告タグを設置して、WebView内に広告が表示されていても
-RTBのパラメータが正しく設定されていなければRTBは行われません。
+## Confirmation method after implementation
+Even if an ad tag is placed and an ad is displayed in WebView
+RTB is not performed unless RTB parameters are set correctly.
 
-パラメータが正しくされているか確認するためにログ出力する方法が用意されています。
-下記のタグをパラメータ設定処理の後に設置してください。
-コンソールにログが出力されるようになります。
-iOSではWebインスペクターでコンソールのログを確認できます。
+There is a method to log output to confirm that the parameters are correct.
+Please set the following tag after parameter setting processing.
+Logs will be output to the console.
+In iOS, you can check the console log in the Web Inspector.
 
 ```
 <script type='text/javascript' src='http://js.gsspcln.jp/l/jssdk_debug.js'></script>
 ```
 
 
-・パラメータの設定に成功している場合のログ
-
+· Log when the parameter setting is successful
 ```
-idfa=xxx　 (xxxにはアプリから取得した値が表示される)
+idfa=xxx　 (The value obtained from the application is displayed in xxx)
 lat=xxx
 bundle=xxx
 carrier=xxx
 ```
 
-・パラメータの設定に失敗している場合のログ
+· Log when the parameter setting has failed
 
 ```
 idfa=undifined
@@ -189,8 +187,6 @@ bundle=undifined
 carrier=undefined
 ```
 
+# Notes on applying for application review
 
-## アプリ審査に申し込む際の注意
-
-アプリの審査時に広告ID(IDFA)の使用に関する質問があります。広告配信に使用するため、適切に回答してください。
-詳細は[[こちらのページ|iOS App Submission]]をご覧ください。
+I have a question about using advertisement ID (IDFA) at app review. Please respond appropriately to use for ad delivery.
