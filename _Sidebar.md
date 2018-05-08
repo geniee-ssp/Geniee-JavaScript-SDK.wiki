@@ -14,5 +14,5 @@
 
 * [[Android|Ad Settings for Android WebView(English)]]
 * iOS
-    * [[UIWebViewの場合|Ad Settings for iOS UIWebView(English)]]
-    * [[WKWebViewの場合|Ad Settings for iOS WKWebView(English)]]
+    * [[Case of UIWebView|Ad Settings for iOS UIWebView(English)]]
+    * [[Case of WKWebView|Ad Settings for iOS WKWebView(English)]]
