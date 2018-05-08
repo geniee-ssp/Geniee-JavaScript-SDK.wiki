@@ -7,3 +7,12 @@
     * [[UIWebViewの場合|Ad Settings for iOS UIWebView]]
     * [[WKWebViewの場合|Ad Settings for iOS WKWebView]]
     * [[アプリ審査申請の注意点|iOS App Submission]]
+
+**[[Installation method|JavaScript Ad SDK for WebView in App(English)]]**
+
+**Implementation example**
+
+* [[Android|Ad Settings for Android WebView(English)]]
+* iOS
+    * [[UIWebViewの場合|Ad Settings for iOS UIWebView(English)]]
+    * [[WKWebViewの場合|Ad Settings for iOS WKWebView(English)]]
