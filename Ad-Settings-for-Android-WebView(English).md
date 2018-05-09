@@ -1,6 +1,7 @@
 # Implementation when displaying advertisement on WebView on Android
 
-Sample is [here](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/Android-Sample)
+Sample is a [here](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/Android-Sample)
+
 In the following, we will explain the implementation method with reference to the sample.
 
 ## Description in the sample
