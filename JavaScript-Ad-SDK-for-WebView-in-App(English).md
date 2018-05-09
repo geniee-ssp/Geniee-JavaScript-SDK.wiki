@@ -5,7 +5,7 @@ However, advertisements viewed with browsers and ads viewed in the WebView of th
 
 This document introduces how to introduce ad tags in applications using WebView.
 
-## Tag installation
+## Tag Setting
 
 On the page to be read by WebView, set the tag registered with the management tool.
 And advertisements will be displayed at the place it set up when launching the application.
