@@ -77,13 +77,9 @@ And When using IDFA, it is necessary to declare the use of IDFA at the time of a
 
 ## Control of WebView
 
-Within WebView processing
-
-Cooperation with JavaScript
-Control what happens when an ad is tapped.
-
-Please check the [Sample](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/UIWebViewSample/UIWebViewSample/)
- ViewController.h / ViewController.m
+For the following processing of WebView, refer to the [Sample](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/UIWebViewSample/UIWebViewSample/) ViewController.h / ViewController.m file.
+* Cooperation with JavaScript
+* Control what happens when an ad is tapped.
 
 ### Cooperation with JavaScript
 
