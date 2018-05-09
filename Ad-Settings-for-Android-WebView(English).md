@@ -50,12 +50,9 @@ Please refer to the sample
 
 ## Control of WebView
 
-Setting the following
+Refer to the sample of [MainActivity.java](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/blob/master/Android-Sample/app/src/main/java/jp/co/geniee/sample/ad/js/MainActivity.java) for the setting below.
 * Cooperation between JavaScript and WebView
 * Processing when WebView ads are tapped
-
-Please refer to the sample
-[MainActivity.java](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/blob/master/Android-Sample/app/src/main/java/jp/co/geniee/sample/ad/js/MainActivity.java)
 
 ### Cooperation with JavaScript
 
