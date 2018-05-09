@@ -1,7 +1,7 @@
 # Implementation when displaying advertisements with iOS WKWebView
 
-It will introduce the detailed implementation of [[Introduction of ad tag in WebView|JavaScript Ad SDK for WebView in App]]
-Sample is in [here](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/WKWebViewSample)
+It will introduce the detailed implementation of [[Introduction of ad tag in WebView|JavaScript Ad SDK for WebView in App(English)]]
+Sample is a [here](https://github.com/geniee-ssp/Geniee-JavaScript-SDK/tree/master/iOS-Samples/WKWebViewSample)
 Below is an explanation of implementation by referring to the sample.
 
 ## Notes
