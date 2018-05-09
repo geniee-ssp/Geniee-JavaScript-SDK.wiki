@@ -32,7 +32,7 @@ Parameters used for RTB of in-app advertisement are as follows.
 * bundle ("Bundle Id" on iOS, "Package Name" on Android)
 * carrier(MCC+MNC) (A string such as "44020" as an example. It is not used on terminals without SIM)
 
-If you set the above parameter to the global variable geparams, the ad tag will use it for RTB.
+If it set the above parameter to the global variable geparams, the ad tag will use it for RTB.
 (** Please note that parameter setting must be done before ad tag is called.) **)
 ```
 <html>
